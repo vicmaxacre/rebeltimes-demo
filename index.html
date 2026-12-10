@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#080808" />
   <title>REBEL TIMES | Thom Rodrigo — Art Born From Inner Chaos</title>
+
+  <!-- FAVICON (Logo en la pestaña del navegador y favoritos en celular) -->
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -23,10 +30,12 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 72px;
     }
 
     body {
@@ -39,15 +48,16 @@
       background-size: 24px 24px;
     }
 
-    /* NAV */
+    /* HEADER SUPERIOR */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 8, 8, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(8, 8, 8, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--red-rebel);
-      padding: 0.9rem 5%;
+      padding: 0.75rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,14 +66,14 @@
     .brand-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--off-white);
     }
 
     .brand-nav img {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1.5px solid var(--red-rebel);
       object-fit: cover;
@@ -71,9 +81,24 @@
 
     .brand-nav span {
       font-family: 'Pirata One', cursive;
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       letter-spacing: 2px;
       color: var(--off-white);
+    }
+
+    .header-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-rebel);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.45rem 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--off-white);
     }
 
     nav ul {
@@ -95,14 +120,19 @@
       color: var(--acid-green);
     }
 
+    /* BARRA DE NAVEGACIÓN INFERIOR PARA CELULARES */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
     /* HERO */
     .hero {
-      min-height: 88vh;
+      min-height: 85vh;
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
-      gap: 3rem;
-      padding: 4rem 5%;
+      gap: 2.5rem;
+      padding: 3.5rem 5%;
       border-bottom: 1px solid var(--border-raw);
       position: relative;
     }
@@ -111,50 +141,53 @@
       display: inline-block;
       background: var(--red-rebel);
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
       transform: rotate(-1.5deg);
     }
 
     .hero h1 {
       font-family: 'Pirata One', cursive;
-      font-size: clamp(3.8rem, 8vw, 6.8rem);
+      font-size: clamp(3.4rem, 11vw, 6.8rem);
       line-height: 0.92;
       letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 1rem;
-      text-shadow: 4px 4px 0px var(--red-rebel);
+      margin-bottom: 0.9rem;
+      text-shadow: 3px 3px 0px var(--red-rebel);
     }
 
     .hero-manifesto {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-size: clamp(1.2rem, 4.5vw, 2rem);
       color: var(--acid-green);
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
     }
 
     .hero p {
       color: #cccccc;
       max-width: 540px;
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      margin-bottom: 1.8rem;
     }
 
     .cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .btn {
-      display: inline-block;
-      padding: 0.9rem 1.8rem;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.95rem 1.6rem;
       font-family: 'Space Mono', monospace;
       font-weight: 700;
       font-size: 0.85rem;
@@ -164,6 +197,7 @@
       border: 2px solid var(--off-white);
       transition: all 0.2s ease;
       cursor: pointer;
+      min-height: 48px;
     }
 
     .btn-primary {
@@ -173,7 +207,8 @@
       box-shadow: 4px 4px 0px var(--off-white);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover,
+    .btn-primary:active {
       background: var(--acid-green);
       border-color: var(--acid-green);
       color: #000;
@@ -185,7 +220,8 @@
       color: var(--off-white);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover,
+    .btn-outline:active {
       border-color: var(--neon-pink);
       color: var(--neon-pink);
     }
@@ -200,9 +236,9 @@
     .hero-frame {
       position: relative;
       border: 2px solid var(--off-white);
-      padding: 10px;
+      padding: 8px;
       background: var(--bg-card);
-      box-shadow: 10px 10px 0px var(--red-rebel);
+      box-shadow: 8px 8px 0px var(--red-rebel);
       max-width: 420px;
       width: 100%;
     }
@@ -216,10 +252,10 @@
 
     .hero-badge-rune {
       position: absolute;
-      bottom: -24px;
-      left: -24px;
-      width: 84px;
-      height: 84px;
+      bottom: -20px;
+      left: -18px;
+      width: 76px;
+      height: 76px;
       border-radius: 50%;
       border: 3px solid var(--bg-dark);
       box-shadow: 0 0 0 2px var(--red-rebel);
@@ -229,13 +265,13 @@
     .marquee {
       background: var(--red-rebel);
       color: #fff;
-      padding: 0.7rem 0;
+      padding: 0.65rem 0;
       overflow: hidden;
       white-space: nowrap;
       border-bottom: 2px solid #000;
       font-family: 'Anton', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 3px;
+      font-size: 1rem;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
     }
 
@@ -251,7 +287,7 @@
 
     /* SECTIONS */
     section {
-      padding: 5rem 5%;
+      padding: 4rem 5%;
       border-bottom: 1px solid var(--border-raw);
     }
 
@@ -260,45 +296,56 @@
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 3rem;
+      gap: 1.2rem;
+      margin-bottom: 2.2rem;
       border-left: 5px solid var(--red-rebel);
-      padding-left: 1.2rem;
+      padding-left: 1rem;
     }
 
     .section-header h2 {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(1.9rem, 6vw, 3.2rem);
       text-transform: uppercase;
-      letter-spacing: 2px;
-      line-height: 1;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
     }
 
     .section-header span {
+      display: block;
       color: var(--acid-green);
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
+      margin-bottom: 0.25rem;
     }
 
-    /* FILTER TABS */
+    /* FILTER TABS (Deslizables en celular) */
     .filters {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2.5rem;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
     }
 
     .filter-btn {
+      flex: 0 0 auto;
       background: var(--bg-card);
       color: var(--off-white);
-      border: 1px solid var(--border-raw);
-      padding: 0.55rem 1.2rem;
+      border: 1.5px solid var(--border-raw);
+      padding: 0.65rem 1.1rem;
       font-family: 'Space Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       cursor: pointer;
       transition: 0.2s;
+      min-height: 42px;
     }
 
     .filter-btn.active,
@@ -312,8 +359,8 @@
     /* GALLERY GRID */
     .works-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
     }
 
     .work-card {
@@ -325,7 +372,7 @@
     }
 
     .work-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: var(--red-rebel);
     }
 
@@ -345,7 +392,19 @@
     }
 
     .work-card:hover .work-img-wrap img {
-      transform: scale(1.04);
+      transform: scale(1.03);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      color: var(--off-white);
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border: 1px solid var(--border-raw);
+      pointer-events: none;
     }
 
     .status-pill {
@@ -353,7 +412,7 @@
       top: 12px;
       right: 12px;
       padding: 4px 10px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
@@ -370,7 +429,7 @@
     }
 
     .work-body {
-      padding: 1.4rem;
+      padding: 1.25rem;
       display: flex;
       flex-direction: column;
       flex-grow: 1;
@@ -378,25 +437,25 @@
     }
 
     .work-category {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--red-rebel);
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .work-title {
       font-family: 'Anton', sans-serif;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .work-desc {
       font-size: 0.82rem;
       color: #b5b5b5;
-      margin-bottom: 1.3rem;
+      margin-bottom: 1.2rem;
     }
 
     .work-footer {
@@ -404,11 +463,11 @@
       justify-content: space-between;
       align-items: center;
       border-top: 1px dashed var(--border-raw);
-      padding-top: 1rem;
+      padding-top: 0.9rem;
     }
 
     .edition-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--off-white);
       font-weight: 700;
     }
@@ -419,6 +478,7 @@
       text-decoration: none;
       font-weight: 700;
       text-transform: uppercase;
+      padding: 4px 0;
     }
 
     .inquire-link:hover {
@@ -429,34 +489,34 @@
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.5rem;
+      gap: 1.2rem;
     }
 
     .pillar-box {
       border: 1.5px solid var(--border-raw);
       background: #0d0d0d;
-      padding: 2rem 1.5rem;
+      padding: 1.6rem 1.3rem;
       position: relative;
     }
 
     .pillar-num {
       font-family: 'Anton', sans-serif;
-      font-size: 2.5rem;
+      font-size: 2.2rem;
       color: var(--red-rebel);
       line-height: 1;
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.6rem;
     }
 
     .pillar-box h3 {
       font-family: 'Anton', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.6rem;
     }
 
     .pillar-box p {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: #bdbdbd;
     }
 
@@ -464,34 +524,34 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 2.5rem;
       align-items: center;
     }
 
     .studio-photo {
       width: 100%;
       border: 2px solid var(--red-rebel);
-      box-shadow: 8px 8px 0px var(--off-white);
-      margin-bottom: 1.5rem;
+      box-shadow: 6px 6px 0px var(--off-white);
+      margin-bottom: 1.4rem;
       display: block;
     }
 
     .press-quote {
       border: 2px solid var(--off-white);
-      padding: 2.2rem;
+      padding: 1.8rem;
       background: var(--bg-card);
-      box-shadow: 8px 8px 0px var(--acid-green);
+      box-shadow: 6px 6px 0px var(--acid-green);
     }
 
     .press-quote blockquote {
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-style: italic;
       color: var(--off-white);
       margin-bottom: 1rem;
     }
 
     .press-source {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--red-rebel);
       font-weight: 700;
       text-transform: uppercase;
@@ -500,35 +560,36 @@
 
     /* CUSTOM ORDER CTA */
     .custom-banner {
-      background: linear-gradient(135deg, #140000 0%, #090909 100%);
+      background: linear-gradient(135deg, #160000 0%, #090909 100%);
       border: 2px solid var(--red-rebel);
-      padding: 3.5rem 2.5rem;
+      padding: 2.8rem 1.5rem;
       text-align: center;
     }
 
     .custom-banner h2 {
       font-family: 'Pirata One', cursive;
-      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-size: clamp(2.2rem, 8vw, 4rem);
+      line-height: 1.05;
       margin-bottom: 1rem;
       letter-spacing: 2px;
     }
 
     .custom-banner p {
-      max-width: 620px;
-      margin: 0 auto 2rem auto;
+      max-width: 600px;
+      margin: 0 auto 1.8rem auto;
       color: #d0d0d0;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     /* FOOTER */
     footer {
-      padding: 3rem 5%;
+      padding: 2.5rem 5%;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1.5rem;
-      font-size: 0.8rem;
+      gap: 1.2rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -548,16 +609,16 @@
       color: var(--red-rebel);
     }
 
-    /* LIGHTBOX MODAL */
+    /* LIGHTBOX MODAL OPTIMIZADO PARA TÁCTIL */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(0, 0, 0, 0.95);
       z-index: 999;
       justify-content: center;
       align-items: center;
-      padding: 1.5rem;
+      padding: 1rem;
     }
 
     .modal.open {
@@ -565,55 +626,140 @@
     }
 
     .modal-content {
-      max-width: 680px;
+      max-width: 640px;
       width: 100%;
       background: var(--bg-card);
       border: 2px solid var(--red-rebel);
-      padding: 1.5rem;
+      padding: 3rem 1rem 1.2rem 1rem;
       position: relative;
       text-align: center;
     }
 
     .modal-content img {
-      max-height: 65vh;
+      max-height: 62vh;
       width: auto;
       max-width: 100%;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       border: 1px solid var(--border-raw);
     }
 
     .close-modal {
       position: absolute;
-      top: 12px;
-      right: 16px;
+      top: 8px;
+      right: 8px;
       background: var(--red-rebel);
       color: #fff;
       border: none;
       font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 6px 14px;
       cursor: pointer;
     }
 
+    /* RESPONSIVE PARA CELULARES */
     @media (max-width: 860px) {
-      .hero, .about-grid {
-        grid-template-columns: 1fr;
+      body {
+        padding-bottom: 68px; /* Espacio para la barra inferior fija */
       }
+
       nav ul {
         display: none;
       }
+
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 2.2rem 5% 3rem 5%;
+        gap: 2.2rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .cta-group .btn,
+      .custom-banner .btn {
+        width: 100%;
+      }
+
+      .hero-frame {
+        max-width: 100%;
+        box-shadow: 6px 6px 0px var(--red-rebel);
+      }
+
       .hero-badge-rune {
-        width: 64px;
-        height: 64px;
-        bottom: -15px;
+        width: 62px;
+        height: 62px;
+        bottom: -14px;
         left: 10px;
+      }
+
+      section {
+        padding: 3rem 5%;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      /* Barra inferior fija estilo app */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 62px;
+        background: rgba(8, 8, 8, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 2px solid var(--red-rebel);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        z-index: 200;
+      }
+
+      .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        color: var(--off-white);
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        border-right: 1px solid var(--border-raw);
+        gap: 2px;
+      }
+
+      .mobile-bottom-nav a:last-child {
+        border-right: none;
+        background: rgba(230, 0, 0, 0.16);
+        color: var(--acid-green);
+      }
+
+      .mobile-bottom-nav a:active {
+        background: var(--red-rebel);
+        color: #fff;
+      }
+
+      .nav-icon {
+        font-size: 1rem;
+        line-height: 1;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER SUPERIOR -->
   <header>
     <a href="#" class="brand-nav">
       <img src="logo.jpg" alt="Rebel Times Logo">
@@ -627,6 +773,7 @@
         <li><a href="#custom">Custom Orders</a></li>
       </ul>
     </nav>
+    <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="header-ig-btn">@IG ↗</a>
   </header>
 
   <!-- HERO -->
@@ -667,7 +814,7 @@
         <span>ORIGINAL PIECES & LIMITED DROPS</span>
         <h2>THE ARCHIVE & SHOP</h2>
       </div>
-      <div class="filters">
+      <div class="filters" role="tablist" aria-label="Filter artworks">
         <button class="filter-btn active" data-filter="all">All Works</button>
         <button class="filter-btn" data-filter="painting">Paintings</button>
         <button class="filter-btn" data-filter="skate">Skate Decks</button>
@@ -679,8 +826,9 @@
       <!-- Obra 1 -->
       <article class="work-card" data-category="painting">
         <div class="work-img-wrap" onclick="openModal('obra1.jpg', 'DEMONS IN MY BRAIN / ANARCHY! — Mixed media on canvas (1 of 1)')">
-          <img src="obra1.jpg" alt="Demons in my brain painting">
+          <img src="obra1.jpg" alt="Demons in my brain painting" loading="lazy">
           <span class="status-pill status-available">1/1 AVAILABLE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -695,11 +843,12 @@
         </div>
       </article>
 
-      <!-- Streetwear 1 (remeblanca.jpg) -->
+      <!-- Streetwear 1 -->
       <article class="work-card" data-category="streetwear">
         <div class="work-img-wrap" onclick="openModal('remeblanca.jpg', 'ACID RUNE TEE — Hand-dyed white & neon green t-shirt with black Rebel rune (1 of 1)')">
-          <img src="remeblanca.jpg" alt="Acid Rune White and Green Tie-Dye T-Shirt">
+          <img src="remeblanca.jpg" alt="Acid Rune White and Green Tie-Dye T-Shirt" loading="lazy">
           <span class="status-pill status-available">1/1 AVAILABLE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -717,8 +866,9 @@
       <!-- Skate 1 -->
       <article class="work-card" data-category="skate">
         <div class="work-img-wrap" onclick="openModal('skate1.jpg', 'CRIMSON MANIFESTO DECK — Hand-painted crimson & white runic skate deck')">
-          <img src="skate1.jpg" alt="Rebel Times Red Skate Deck">
+          <img src="skate1.jpg" alt="Rebel Times Red Skate Deck" loading="lazy">
           <span class="status-pill status-available">1/1 AVAILABLE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -736,8 +886,9 @@
       <!-- Obra 3 -->
       <article class="work-card" data-category="painting">
         <div class="work-img-wrap" onclick="openModal('obra3.jpg', 'EL PODER ES TUYO — Mixed media on canvas (1 of 1)')">
-          <img src="obra3.jpg" alt="El poder es tuyo painting">
+          <img src="obra3.jpg" alt="El poder es tuyo painting" loading="lazy">
           <span class="status-pill status-available">1/1 AVAILABLE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -755,8 +906,9 @@
       <!-- Obra 2 -->
       <article class="work-card" data-category="painting">
         <div class="work-img-wrap" onclick="openModal('obra2.jpg', 'ACID GAZE — Acrylic & spray on black canvas (1 of 1)')">
-          <img src="obra2.jpg" alt="Black and neon green face painting">
+          <img src="obra2.jpg" alt="Black and neon green face painting" loading="lazy">
           <span class="status-pill status-custom">STUDIO ARCHIVE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -774,8 +926,9 @@
       <!-- Obra 4 -->
       <article class="work-card" data-category="painting">
         <div class="work-img-wrap" onclick="openModal('obra4.jpg', 'HYPNOTIC TOTEM — Violet, orange & black ink on sketchbook paper (1 of 1)')">
-          <img src="obra4.jpg" alt="Violet and orange geometric portrait sketch">
+          <img src="obra4.jpg" alt="Violet and orange geometric portrait sketch" loading="lazy">
           <span class="status-pill status-available">1/1 ORIGINAL</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -793,8 +946,9 @@
       <!-- Bocetos -->
       <article class="work-card" data-category="painting">
         <div class="work-img-wrap" onclick="openModal('bocetos.jpg', 'INNER CHAOS SKETCHBOOK ARCHIVE — Original watercolor & ink character studies')">
-          <img src="bocetos.jpg" alt="Rebel Times sketchbook collection on studio table">
+          <img src="bocetos.jpg" alt="Rebel Times sketchbook collection on studio table" loading="lazy">
           <span class="status-pill status-custom">STUDIO ARCHIVE</span>
+          <span class="zoom-hint">+ ZOOM</span>
         </div>
         <div class="work-body">
           <div>
@@ -855,11 +1009,11 @@
 
     <div class="about-grid">
       <div>
-        <img src="estudio.jpg" alt="Thom Rodrigo painting a Rebel Times skate deck in his studio" class="studio-photo">
-        <p style="margin-bottom: 1.2rem; color: #ddd;">
+        <img src="estudio.jpg" alt="Thom Rodrigo painting a Rebel Times skate deck in his studio" class="studio-photo" loading="lazy">
+        <p style="margin-bottom: 1.1rem; color: #ddd; font-size: 0.9rem;">
           Born in <strong>Buenos Aires, Argentina</strong> and currently creating from <strong>Alicante, Spain</strong>, Thom Rodrigo operates at the intersection of contemporary painting, underground comics, graphic design, and skateboarding culture.
         </p>
-        <p style="color: #bbb;">
+        <p style="color: #bbb; font-size: 0.9rem;">
           Rejecting sterile perfection, every canvas, garment, and deck is treated as a raw, unrepeatable piece with its own pulse and street identity.
         </p>
       </div>
@@ -894,12 +1048,32 @@
     </div>
   </footer>
 
+  <!-- BARRA DE NAVEGACIÓN INFERIOR PARA CELULARES -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#drops">
+      <span class="nav-icon">◈</span>
+      <span>1/1 Drops</span>
+    </a>
+    <a href="#universe">
+      <span class="nav-icon">⚡</span>
+      <span>Style</span>
+    </a>
+    <a href="#artist">
+      <span class="nav-icon">★</span>
+      <span>Artist</span>
+    </a>
+    <a href="#custom">
+      <span class="nav-icon">✉</span>
+      <span>Custom</span>
+    </a>
+  </nav>
+
   <!-- LIGHTBOX MODAL -->
   <div class="modal" id="artModal" onclick="closeModal()">
     <div class="modal-content" onclick="event.stopPropagation()">
-      <button class="close-modal" onclick="closeModal()">X</button>
+      <button class="close-modal" onclick="closeModal()">CLOSE [X]</button>
       <img id="modalImg" src="" alt="Artwork preview">
-      <p id="modalCaption" style="font-size: 0.85rem; color: #ccc;"></p>
+      <p id="modalCaption" style="font-size: 0.82rem; color: #ccc;"></p>
     </div>
   </div>
 
@@ -929,10 +1103,12 @@
       document.getElementById('modalImg').src = src;
       document.getElementById('modalCaption').textContent = caption;
       document.getElementById('artModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
       document.getElementById('artModal').classList.remove('open');
+      document.body.style.overflow = '';
     }
   </script>
 </body>
