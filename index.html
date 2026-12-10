@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REBEL TIMES | Thom Rodrigo — Art Born From Inner Chaos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pirata+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #080808;
+      --bg-card: #111111;
+      --red-rebel: #e60000;
+      --acid-green: #19ff2e;
+      --neon-pink: #ff2a6d;
+      --off-white: #f2efe9;
+      --muted: #8a8a8a;
+      --border-raw: #262626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--off-white);
+      font-family: 'Space Mono', monospace;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 8, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--red-rebel);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--off-white);
+    }
+
+    .brand-nav img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--red-rebel);
+      object-fit: cover;
+    }
+
+    .brand-nav span {
+      font-family: 'Pirata One', cursive;
+      font-size: 1.7rem;
+      letter-spacing: 2px;
+      color: var(--off-white);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--acid-green);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      padding: 4rem 5%;
+      border-bottom: 1px solid var(--border-raw);
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--red-rebel);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      transform: rotate(-1.5deg);
+    }
+
+    .hero h1 {
+      font-family: 'Pirata One', cursive;
+      font-size: clamp(3.8rem, 8vw, 6.8rem);
+      line-height: 0.92;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-shadow: 4px 4px 0px var(--red-rebel);
+    }
+
+    .hero-manifesto {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      color: var(--acid-green);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero p {
+      color: #cccccc;
+      max-width: 540px;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border: 2px solid var(--off-white);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--red-rebel);
+      border-color: var(--red-rebel);
+      color: #fff;
+      box-shadow: 4px 4px 0px var(--off-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--acid-green);
+      border-color: var(--acid-green);
+      color: #000;
+      box-shadow: 4px 4px 0px var(--red-rebel);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--off-white);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-frame {
+      position: relative;
+      border: 2px solid var(--off-white);
+      padding: 10px;
+      background: var(--bg-card);
+      box-shadow: 10px 10px 0px var(--red-rebel);
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-badge-rune {
+      position: absolute;
+      bottom: -24px;
+      left: -24px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 3px solid var(--bg-dark);
+      box-shadow: 0 0 0 2px var(--red-rebel);
+    }
+
+    /* MARQUEE */
+    .marquee {
+      background: var(--red-rebel);
+      color: #fff;
+      padding: 0.7rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid #000;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: scrollMarquee 22s linear infinite;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 5%;
+      border-bottom: 1px solid var(--border-raw);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      border-left: 5px solid var(--red-rebel);
+      padding-left: 1.2rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .section-header span {
+      color: var(--acid-green);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    /* FILTER TABS */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--off-white);
+      border: 1px solid var(--border-raw);
+      padding: 0.55rem 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--off-white);
+      color: #000;
+      border-color: var(--off-white);
+      font-weight: 700;
+    }
+
+    /* GALLERY GRID */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-raw);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--red-rebel);
+    }
+
+    .work-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #000;
+      cursor: zoom-in;
+    }
+
+    .work-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .work-card:hover .work-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .status-available {
+      background: var(--acid-green);
+      color: #000;
+    }
+
+    .status-custom {
+      background: var(--neon-pink);
+      color: #fff;
+    }
+
+    .work-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .work-category {
+      font-size: 0.72rem;
+      color: var(--red-rebel);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .work-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .work-desc {
+      font-size: 0.82rem;
+      color: #b5b5b5;
+      margin-bottom: 1.3rem;
+    }
+
+    .work-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border-raw);
+      padding-top: 1rem;
+    }
+
+    .edition-tag {
+      font-size: 0.75rem;
+      color: var(--off-white);
+      font-weight: 700;
+    }
+
+    .inquire-link {
+      font-size: 0.78rem;
+      color: var(--acid-green);
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .inquire-link:hover {
+      text-decoration: underline;
+    }
+
+    /* 4 PILLARS / UNIVERSE */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-box {
+      border: 1.5px solid var(--border-raw);
+      background: #0d0d0d;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .pillar-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.5rem;
+      color: var(--red-rebel);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .pillar-box h3 {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.83rem;
+      color: #bdbdbd;
+    }
+
+    /* ARTIST & PRESS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .studio-photo {
+      width: 100%;
+      border: 2px solid var(--red-rebel);
+      box-shadow: 8px 8px 0px var(--off-white);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .press-quote {
+      border: 2px solid var(--off-white);
+      padding: 2.2rem;
+      background: var(--bg-card);
+      box-shadow: 8px 8px 0px var(--acid-green);
+    }
+
+    .press-quote blockquote {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--off-white);
+      margin-bottom: 1rem;
+    }
+
+    .press-source {
+      font-size: 0.8rem;
+      color: var(--red-rebel);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* CUSTOM ORDER CTA */
+    .custom-banner {
+      background: linear-gradient(135deg, #140000 0%, #090909 100%);
+      border: 2px solid var(--red-rebel);
+      padding: 3.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .custom-banner h2 {
+      font-family: 'Pirata One', cursive;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .custom-banner p {
+      max-width: 620px;
+      margin: 0 auto 2rem auto;
+      color: #d0d0d0;
+      font-size: 0.92rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .socials a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .socials a:hover {
+      color: var(--red-rebel);
+    }
+
+    /* LIGHTBOX MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 680px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 2px solid var(--red-rebel);
+      padding: 1.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-height: 65vh;
+      width: auto;
+      max-width: 100%;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-raw);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: var(--red-rebel);
+      color: #fff;
+      border: none;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      nav ul {
+        display: none;
+      }
+      .hero-badge-rune {
+        width: 64px;
+        height: 64px;
+        bottom: -15px;
+        left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="brand-nav">
+      <img src="logo.jpg" alt="Rebel Times Logo">
+      <span>REBEL TIMES</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#drops">1/1 Drops</a></li>
+        <li><a href="#universe">Disciplines</a></li>
+        <li><a href="#artist">Artist & Press</a></li>
+        <li><a href="#custom">Custom Orders</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">BUENOS AIRES × ALICANTE // EST. CHAOS</span>
+      <h1>REBEL TIMES</h1>
+      <div class="hero-manifesto">"ART BORN FROM INNER CHAOS. FUCK THE PERFECTION."</div>
+      <p>
+        Neo-expressionist paintings, hand-painted skate decks, 1-of-1 streetwear, and fine-line runic tattoos by visual artist <strong>Thom Rodrigo</strong>. Raw street energy turned into wearable and collectible art.
+      </p>
+      <div class="cta-group">
+        <a href="#drops" class="btn btn-primary">Explore 1/1 Works</a>
+        <a href="#custom" class="btn btn-outline">Request Custom Piece</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="obra1.jpg" alt="Demons In My Brain - Thom Rodrigo">
+        <img src="logo.jpg" alt="Rebel Rune" class="hero-badge-rune">
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-content">
+      1 OF 1 HANDCRAFTED ART &nbsp;✦&nbsp; SKATE DECKS AS MOVING CANVASES &nbsp;✦&nbsp; NEO-EXPRESSIONISM &nbsp;✦&nbsp; FUCK THE PERFECTION &nbsp;✦&nbsp; CUSTOM STREETWEAR &nbsp;✦&nbsp; RUNIC TATTOOS &nbsp;✦&nbsp;
+      1 OF 1 HANDCRAFTED ART &nbsp;✦&nbsp; SKATE DECKS AS MOVING CANVASES &nbsp;✦&nbsp; NEO-EXPRESSIONISM &nbsp;✦&nbsp; FUCK THE PERFECTION &nbsp;✦&nbsp; CUSTOM STREETWEAR &nbsp;✦&nbsp; RUNIC TATTOOS &nbsp;✦&nbsp;
+    </div>
+  </div>
+
+  <!-- CATALOG / 1 OF 1 DROPS -->
+  <section id="drops">
+    <div class="section-header">
+      <div>
+        <span>ORIGINAL PIECES & LIMITED DROPS</span>
+        <h2>THE ARCHIVE & SHOP</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All Works</button>
+        <button class="filter-btn" data-filter="painting">Paintings</button>
+        <button class="filter-btn" data-filter="skate">Skate Decks</button>
+        <button class="filter-btn" data-filter="streetwear">Streetwear</button>
+      </div>
+    </div>
+
+    <div class="works-grid">
+      <!-- Obra 1 -->
+      <article class="work-card" data-category="painting">
+        <div class="work-img-wrap" onclick="openModal('obra1.jpg', 'DEMONS IN MY BRAIN / ANARCHY! — Mixed media on canvas (1 of 1)')">
+          <img src="obra1.jpg" alt="Demons in my brain painting">
+          <span class="status-pill status-available">1/1 AVAILABLE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Neo-Expressionism // Canvas</div>
+            <h3 class="work-title">DEMONS IN MY BRAIN</h3>
+            <p class="work-desc">Acrylic, oil pastel, and spray markers on canvas. Raw neon green and pink layers with fragmented dual portraits.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">UNIQUE PIECE [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Streetwear 1 (remeblanca.jpg) -->
+      <article class="work-card" data-category="streetwear">
+        <div class="work-img-wrap" onclick="openModal('remeblanca.jpg', 'ACID RUNE TEE — Hand-dyed white & neon green t-shirt with black Rebel rune (1 of 1)')">
+          <img src="remeblanca.jpg" alt="Acid Rune White and Green Tie-Dye T-Shirt">
+          <span class="status-pill status-available">1/1 AVAILABLE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">1/1 Streetwear // Apparel</div>
+            <h3 class="work-title">ACID RUNE TEE</h3>
+            <p class="work-desc">Hand-dyed white heavyweight tee with neon green tie-dye bursts and hand-stamped black Rebel rune on chest.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">HAND-DYED [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Skate 1 -->
+      <article class="work-card" data-category="skate">
+        <div class="work-img-wrap" onclick="openModal('skate1.jpg', 'CRIMSON MANIFESTO DECK — Hand-painted crimson & white runic skate deck')">
+          <img src="skate1.jpg" alt="Rebel Times Red Skate Deck">
+          <span class="status-pill status-available">1/1 AVAILABLE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Skateboard // Moving Canvas</div>
+            <h3 class="work-title">CRIMSON MANIFESTO DECK</h3>
+            <p class="work-desc">Canadian maple deck hand-lettered from tail to nose with the Rebel Times manifesto and iconic white runic emblem.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">HAND-PAINTED [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Obra 3 -->
+      <article class="work-card" data-category="painting">
+        <div class="work-img-wrap" onclick="openModal('obra3.jpg', 'EL PODER ES TUYO — Mixed media on canvas (1 of 1)')">
+          <img src="obra3.jpg" alt="El poder es tuyo painting">
+          <span class="status-pill status-available">1/1 AVAILABLE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Street Art // Canvas</div>
+            <h3 class="work-title">EL PODER ES TUYO</h3>
+            <p class="work-desc">Thick graffiti-style black strokes, acid green highlights, and symbolic iconography exploring inner strength and rebellion.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">UNIQUE PIECE [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Obra 2 -->
+      <article class="work-card" data-category="painting">
+        <div class="work-img-wrap" onclick="openModal('obra2.jpg', 'ACID GAZE — Acrylic & spray on black canvas (1 of 1)')">
+          <img src="obra2.jpg" alt="Black and neon green face painting">
+          <span class="status-pill status-custom">STUDIO ARCHIVE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Art Brut // Canvas</div>
+            <h3 class="work-title">ACID GAZE</h3>
+            <p class="work-desc">High-contrast monochromatic white brushwork on deep black, pierced by dripping fluorescent green eyes and jagged teeth.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">UNIQUE PIECE [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Obra 4 -->
+      <article class="work-card" data-category="painting">
+        <div class="work-img-wrap" onclick="openModal('obra4.jpg', 'HYPNOTIC TOTEM — Violet, orange & black ink on sketchbook paper (1 of 1)')">
+          <img src="obra4.jpg" alt="Violet and orange geometric portrait sketch">
+          <span class="status-pill status-available">1/1 ORIGINAL</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Works on Paper // Ink & Pastel</div>
+            <h3 class="work-title">HYPNOTIC TOTEM</h3>
+            <p class="work-desc">Raw sketchbook study in electric violet, burnt orange, and tribal black marker strokes with concentric hypnotic eyes.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">ORIGINAL STUDY [1/1]</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Inquire / Buy →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bocetos -->
+      <article class="work-card" data-category="painting">
+        <div class="work-img-wrap" onclick="openModal('bocetos.jpg', 'INNER CHAOS SKETCHBOOK ARCHIVE — Original watercolor & ink character studies')">
+          <img src="bocetos.jpg" alt="Rebel Times sketchbook collection on studio table">
+          <span class="status-pill status-custom">STUDIO ARCHIVE</span>
+        </div>
+        <div class="work-body">
+          <div>
+            <div class="work-category">Sketchbooks // Raw Process</div>
+            <h3 class="work-title">CREATURE ARCHIVE</h3>
+            <p class="work-desc">A glimpse into the raw creative process: original hand-drawn monsters, watercolors, and ink studies straight from the studio table.</p>
+          </div>
+          <div class="work-footer">
+            <span class="edition-tag">ORIGINAL SERIES</span>
+            <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="inquire-link">Request Series →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 DISCIPLINES -->
+  <section id="universe">
+    <div class="section-header">
+      <div>
+        <span>HYBRID CREATIVE UNIVERSE</span>
+        <h2>FOUR DISCIPLINES, ONE ATTITUDE</h2>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-box">
+        <div class="pillar-num">01</div>
+        <h3>NEO-EXPRESSIONISM</h3>
+        <p>Fragmented portraits, exaggerated hypnotic eyes, thick black graffiti lines, and intense acid palettes built as emotional maps.</p>
+      </div>
+      <div class="pillar-box">
+        <div class="pillar-num">02</div>
+        <h3>SKATE CULTURE</h3>
+        <p>The skate deck stops being just sports gear and becomes a vertical moving canvas taking art out of the studio onto the streets.</p>
+      </div>
+      <div class="pillar-box">
+        <div class="pillar-num">03</div>
+        <h3>1/1 STREETWEAR</h3>
+        <p>Hand-intervened hoodies and jackets with acid washes, punk dripping typography, and runic symbols. No mass production.</p>
+      </div>
+      <div class="pillar-box">
+        <div class="pillar-num">04</div>
+        <h3>RUNIC & FINE LINE TATTOO</h3>
+        <p>Delicate fine-line skin art blending celestial geometry, botanical motifs, and protective runic symbolism.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIST & PRESS -->
+  <section id="artist">
+    <div class="section-header">
+      <div>
+        <span>BACKGROUND & EDITORIAL</span>
+        <h2>THOM RODRIGO</h2>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div>
+        <img src="estudio.jpg" alt="Thom Rodrigo painting a Rebel Times skate deck in his studio" class="studio-photo">
+        <p style="margin-bottom: 1.2rem; color: #ddd;">
+          Born in <strong>Buenos Aires, Argentina</strong> and currently creating from <strong>Alicante, Spain</strong>, Thom Rodrigo operates at the intersection of contemporary painting, underground comics, graphic design, and skateboarding culture.
+        </p>
+        <p style="color: #bbb;">
+          Rejecting sterile perfection, every canvas, garment, and deck is treated as a raw, unrepeatable piece with its own pulse and street identity.
+        </p>
+      </div>
+
+      <div class="press-quote">
+        <blockquote>
+          "Between abstraction, skate culture, and graphic design: a visual universe that turns the raw energy of the street into image."
+        </blockquote>
+        <div class="press-source">— Featured in ART XXI ARTES // Street Art Special</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM ORDERS -->
+  <section id="custom">
+    <div class="custom-banner">
+      <h2>COMMISSION A 1 OF 1 PIECE</h2>
+      <p>
+        Want a custom hand-painted skate deck, a one-of-a-kind intervened jacket, an original canvas, or a fine-line tattoo session? Reach out directly to discuss your idea.
+      </p>
+      <a href="https://instagram.com/rebeltimes.arts" target="_blank" class="btn btn-primary">DM @REBELTIMES.ARTS</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 REBEL TIMES BY THOM RODRIGO. ALL RIGHTS RESERVED.</div>
+    <div class="socials">
+      <a href="https://instagram.com/rebeltimes.arts" target="_blank">Instagram</a>
+      <a href="#drops">Archive</a>
+      <a href="#custom">Contact</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal" id="artModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-modal" onclick="closeModal()">X</button>
+      <img id="modalImg" src="" alt="Artwork preview">
+      <p id="modalCaption" style="font-size: 0.85rem; color: #ccc;"></p>
+    </div>
+  </div>
+
+  <script>
+    // Filtro de galería
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.work-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Modal para ampliar obras
+    function openModal(src, caption) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalCaption').textContent = caption;
+      document.getElementById('artModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('artModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
